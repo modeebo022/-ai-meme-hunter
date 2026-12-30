@@ -6,6 +6,8 @@ def analyse(pair):
     tx = pair.get("txns") or {}
     h1 = tx.get("h1") or {}
     vol = pair.get("volume") or {}
+    mcap = float(pair.get("marketCap") or 0)
+    fdv = float(pair.get("fdv") or 0)
     liq = pair.get("liquidity") or {}
     change = pair.get("priceChange") or {}
 
@@ -14,6 +16,7 @@ def analyse(pair):
     age_hours = ((now_ms - int(created))/3_600_000) if created else None
 
     price = float(pair.get("priceUsd") or 0)
+    "market_cap_usd": mcap, "fdv_usd": fdv,
     liquidity = float(liq.get("usd") or 0)
     volume24 = float(vol.get("h24") or 0)
     buys = int(h1.get("buys") or 0)
