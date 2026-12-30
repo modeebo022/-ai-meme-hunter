@@ -6,8 +6,6 @@ def analyse(pair):
     tx = pair.get("txns") or {}
     h1 = tx.get("h1") or {}
     vol = pair.get("volume") or {}
-    mcap = float(pair.get("marketCap") or 0)
-    fdv = float(pair.get("fdv") or 0)
     liq = pair.get("liquidity") or {}
     change = pair.get("priceChange") or {}
 
