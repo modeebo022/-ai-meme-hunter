@@ -31,22 +31,20 @@ def fetch_candidate_pairs(max_tokens=30):
             continue
     return found
     def fetch_pair_price(pair_address):
-    if not pair_address:
-        return None
+        if not pair_address:
+                return None
 
-    try:
-        url = f"{BASE}/latest/dex/pairs/solana/{pair_address}"
-        r = requests.get(url, timeout=20)
-        r.raise_for_status()
+        try:
+                url = f"{BASE}/latest/dex/pairs/solana/{pair_address}"
+                r = requests.get(url, timeout=20)
+                r.raise_for_status()
+                pairs = r.json().get("pairs") or []
 
-        pairs = r.json().get("pairs") or []
+                if not pairs:
+                        return None
 
-        if not pairs:
-            return None
+                price = pairs[0].get("priceUsd")
+                return float(price) if price else None
 
-        price = pairs[0].get("priceUsd")
-
-        return float(price) if price else None
-
-    except (requests.RequestException, ValueError):
-        return None
+        except (requests.RequestException, ValueError):
+                return None
