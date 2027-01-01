@@ -30,7 +30,7 @@ def fetch_candidate_pairs(max_tokens=30):
         except requests.RequestException:
             continue
     return found
-    def fetch_pair_price(pair_address):
+def fetch_pair_price(pair_address):
         if not pair_address:
                 return None
 
