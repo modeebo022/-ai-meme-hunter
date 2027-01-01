@@ -22,17 +22,17 @@ def run_once():
     open_signals = [
     s for s in get_signals(1000)
     if str(s.get("status", "")).upper() == "OPEN"
-]
+    ]
 
-open_prices = {}
+    open_prices = {}
 
-for signal in open_signals:
-    price = fetch_pair_price(signal.get("pair_address"))
+    for signal in open_signals:
+        price = fetch_pair_price(signal.get("pair_address"))
 
-    if price is not None:
-        open_prices[signal["token_address"]] = price
+        if price is not None:
+            open_prices[signal["token_address"]] = price
 
-update_open_outcomes(open_prices)
+    update_open_outcomes(open_prices)
 
 if __name__ == "__main__":
     init_db()
