@@ -79,7 +79,7 @@ def update_open_outcomes(current_prices):
     response = requests.get(
         api_url(),
         headers=headers(),
-        params={"status": "eq.OPEN", "select": "*"},
+        params={"status": "ilike.open", "select": "*"},
         timeout=20
     )
     response.raise_for_status()
